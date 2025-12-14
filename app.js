@@ -1,4 +1,4 @@
-import express from 'express';
+import { express } from 'express';
 import fs from 'fs'
 
 // check for and create 'data' directory
