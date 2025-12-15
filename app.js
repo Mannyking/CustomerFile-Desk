@@ -96,7 +96,6 @@ function updateCustomerFile(customerID, jsonString, response) {
 
     if (!fs.existsSync(filePath)) {
         console.error(`Error: Cannot update. Customer ID ${customerID} file does not exist.`);
-        // Return an error message
         return response.send(`Error: Customer ID ${customerID} not found. Record NOT updated.`); 
     }
 
@@ -116,8 +115,8 @@ function deleteCustomerFile(customerID, response) {
     const filePath = `./data/${customerID}.txt`;
 
     if (!fs.existsSync(filePath)) {
-        console.log(`Error: Customer ID ${customerNum} not found.`);
-        return response.send(`Error: Customer ID ${customerNum} not found. Cannot delete.`);
+        console.log(`Error: Customer ID ${customerID} not found.`);
+        return response.send(`Error: Customer ID ${customerID} not found. Can not delete.`);
     }
 
     fs.unlink(filePath, (err) => {

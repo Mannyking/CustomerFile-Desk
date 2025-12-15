@@ -43,7 +43,7 @@ $(document).ready(function() {
         }
     });
 
-    $('#buttonUpdate').click(function() {
+    $('#btnUpdate').click(function() {
         const customerData = getFormData();
 
         if (validateForm(customerData)) {
