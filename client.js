@@ -1,9 +1,20 @@
+// INFO-6144 - JavaScript Programming
+
+// Author: MANNAN OLOYEDE
+// Date: 2025/12/15
+// Description: Project 2
+// Professor: Jim Cooper
+
+// $(document).ready() ensures the HTML is fully loaded before our script runs.
 $(document).ready(function() {
+    // Helper Functions
     function clearForm() {
+        // selects every text box on the page and sets their value to an empty string
         $('input[type="text"]').val('');
         $('#customerNum').focus()
     }
 
+    // function to gather data from the HTML inputs into a JS onject
     function getFormData() {
         return {
             customerNum: $('#customerNum').val(),
@@ -16,6 +27,7 @@ $(document).ready(function() {
         };
     }
 
+    // function to validate that no fields are empty
     function validateForm(data) {
         for (let key in data) {
             if (data[key].trim() === "") {
@@ -27,6 +39,7 @@ $(document).ready(function() {
     }
 
     // New Button
+    // .click() attaches a function to run whenever an element is clicked
     $('#btnNew').click(function() {
         clearForm();
     });
@@ -43,6 +56,7 @@ $(document).ready(function() {
         }
     });
 
+    // Update Button
     $('#btnUpdate').click(function() {
         const customerData = getFormData();
 
@@ -53,6 +67,7 @@ $(document).ready(function() {
         }
     });
 
+    // Delete Button
     $('#btnDelete').click(function() {
         const customerNum = $('#customerNum').val();
 
@@ -69,18 +84,25 @@ $(document).ready(function() {
         }
     });
 
+    // Find Button
     $('#btnFind').click(function() {
         const customerNum = $('#customerNum').val();
 
         if (!customerNum) {
             alert("Please enter a Customer ID to find")
+            return;
         }
 
         $.post('/findCustomer', { customerNum: customerNum }, (response) => {
+            // If the server sent a simple string starting with "Error", show it.
             if (typeof response === 'string' && response.startsWith("Error")) {
                 alert(response);
             }
             else {
+                // If it's not an error, it's our JSON data.
+                // jQuery automatically converts it into a JavaScript Object for us.
+                
+                // Safety check: If it's still a string, parse it manually.
                 const data = (typeof response === 'string') ? JSON.parse(response) : response;
 
                 $('#firstName').val(data.firstName);
