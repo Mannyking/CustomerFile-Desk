@@ -1,5 +1,5 @@
-import { express } from 'express';
-import fs from 'fs'
+const express = require('express');
+const fs = require('fs');
 
 // check for and create 'data' directory
 const dataDir = './data'
@@ -12,6 +12,9 @@ let app = express()
 
 app.use(express.json());
 app.use(express.urlencoded({extended: false}));
+app.use(express.static(__dirname));
+
+app.get('/', (_, response) => response.sendFile(__dirname + "/index.html"));
 
 app.post('/addCustomer', (request, response) => {
     const postBody = request.body;
@@ -145,6 +148,7 @@ function readCustomerFile(customerID, response) {
         
         // Send the JSON string back to the client
         console.log("Successfully read file");
+        response.header("Content-Type", "application/json");
         response.send(fileContent);
     });
 }

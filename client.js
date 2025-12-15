@@ -76,7 +76,7 @@ $(document).ready(function() {
             alert("Please enter a Customer ID to find")
         }
 
-        $.post('/findCustomer', { customerNum: customerNum }, () => {
+        $.post('/findCustomer', { customerNum: customerNum }, (response) => {
             if (typeof response === 'string' && response.startsWith("Error")) {
                 alert(response);
             }
