@@ -1,25 +1,47 @@
-# INFO-6144 – JavaScript Final Project (Customer File App)
+# CustomerFile Desk
 
-## How to run
-1. Make sure Node.js is installed.
-2. In this project folder, install Express:
+CustomerFile Desk is a small customer record management app built with Node.js, Express, jQuery, HTML, and CSS. It provides a browser form for creating, finding, updating, and deleting customer records, with each record stored locally as a JSON-formatted text file.
 
-   npm install express
+## Features
 
-3. Start the server:
+- Add customer records with contact and address fields
+- Find existing customers by customer number
+- Update saved customer details
+- Delete customer records
+- Automatically creates the local `data/` directory when the server starts
 
-   node app.js
+## Tech Stack
 
-4. Open the app in your browser:
-   http://localhost:3000
+- Node.js
+- Express
+- jQuery
+- HTML
+- CSS
 
-## Notes
-- Customer records are stored as text files in the `data/` folder.
-- Each customer is saved as: `data/<customerNumber>.txt`
-- If the `data/` folder does not exist, the server creates it automatically.
+## Project Structure
 
-## Files
-- `index.html` – UI
-- `client.js` – browser-side JavaScript (AJAX requests)
-- `app.js` – Node/Express server (handles Add/Update/Delete/Find)
-- `data/` – created automatically for stored customer files
+- `app.js` - Express server, API routes, and file storage logic
+- `client.js` - Browser-side form handling and AJAX requests
+- `index.html` - Customer record form
+- `style.css` - Page styling
+- `data/` - Runtime directory for saved customer files; created automatically and not committed
+
+## Setup
+
+Install dependencies:
+
+```sh
+npm install
+```
+
+Start the server:
+
+```sh
+node app.js
+```
+
+Open `http://localhost:3000` in a browser.
+
+## Storage Notes
+
+Customer records are written to `data/<customerNumber>.txt` as JSON-formatted text. This app uses local file storage and does not require a separate database.

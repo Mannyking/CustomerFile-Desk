@@ -1,10 +1,3 @@
-// INFO-6144 - JavaScript Programming
-
-// Author: MANNAN OLOYEDE
-// Date: 2025/12/15
-// Description: Project 2
-// Professor: Jim Cooper
-
 const express = require('express');
 const fs = require('fs');
 

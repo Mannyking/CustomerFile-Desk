@@ -1,10 +1,3 @@
-// INFO-6144 - JavaScript Programming
-
-// Author: MANNAN OLOYEDE
-// Date: 2025/12/15
-// Description: Project 2
-// Professor: Jim Cooper
-
 // $(document).ready() ensures the HTML is fully loaded before our script runs.
 $(document).ready(function() {
     // Helper Functions

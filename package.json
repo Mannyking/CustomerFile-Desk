@@ -1,12 +1,11 @@
 {
-  "name": "project_2",
+  "name": "customerfile-desk",
   "version": "1.0.0",
-  "description": "CRUD app for managing customer personal information",
+  "description": "File-backed customer record management app",
   "main": "app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "author": "Toye",
   "license": "ISC",
   "dependencies": {
     "express": "^5.2.1"
